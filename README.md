@@ -20,7 +20,7 @@ index.html        단일 파일 (CSS 내장, JS 없음)
 robots.txt        크롤러 정책 (AI 검색 크롤러 허용 명시)
 sitemap.xml       사이트맵 (URL 1개)
 llms.txt          AI 검색용 요약 (서비스·가격·사례·연락)
-assets/           로고, 사례 표지 3장, OG 카드, Pretendard 서브셋(woff2)
+assets/           로고, 사례 표지 3장, OG 카드, Pretendard 서브셋(woff2), 숏폼 영상·포스터
 .nojekyll         GitHub Pages에서 Jekyll 처리 생략
 ```
 
