@@ -1016,7 +1016,14 @@ section{padding:84px 0;scroll-margin-top:84px}
     try {
       var r = await grab("https://r.jina.ai/" + url, { headers: { "x-return-format": "html" } }, 12000);
       if (r.res.ok && isHtml(r.text)) return { html: r.text, via: "reader" };
-    } catch (e) { /* 다음 경로 */ }
+      if (!r.res.ok && /could ?not be resolved|does not exist|no such host/i.test(r.text)) {
+        var dnsErr = new Error("dns");
+        dnsErr.code = "dns";
+        throw dnsErr;
+      }
+    } catch (e) {
+      if (e && e.code === "dns") throw e;
+    }
     var proxies = [
       "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
       "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url)
@@ -1323,6 +1330,7 @@ section{padding:84px 0;scroll-margin-top:84px}
     var pageP = (async function () {
       try { return await readPage(u.href); }
       catch (e1) {
+        if (e1 && e1.code === "dns") return "dns";
         if (u.protocol === "https:") {
           try {
             var alt = new URL(u.href);
@@ -1353,6 +1361,12 @@ section{padding:84px 0;scroll-margin-top:84px}
 
     if (!page) { paint(blockedHTML(host, false)); return; }
     if (page === "slow") { paint(blockedHTML(host, true)); return; }
+    if (page === "dns") {
+      card.innerHTML = IDLE;
+      showErr("그런 주소를 찾을 수 없습니다. 도메인을 확인해 주세요.");
+      input.focus();
+      return;
+    }
 
     markStep("meta");
     markStep("cro");
