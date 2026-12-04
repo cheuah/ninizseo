@@ -36,7 +36,7 @@ assets/           로고, 사례 표지 3장, OG 카드, Pretendard 서브셋(wo
 
 - 입력: 홈페이지 주소 1칸 → `#qc-form` 제출
 - 수집: 브라우저에서 직접 읽습니다. 1순위는 Jina Reader(`r.jina.ai`, `x-return-format: html`),
-  실패하면 allorigins → codetabs → microlink 순으로 내려가고, 모두 막히면 수집 제한 안내와 카톡·크몽 CTA로 전환합니다.
+  실패하면 allorigins → codetabs → microlink 순으로 내려가고, 모두 막히면 수집 제한 안내와 크몽·이메일 CTA로 전환합니다.
 - 검사: robots.txt의 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 허용 여부(경로 기준 최장 일치),
   `<title>`/`meta description` 길이, `h1` 개수, `canonical`, `noindex`, `tel:`·카톡·예약/문의 링크, HTTPS
 - 결과는 30분간 localStorage에 캐시합니다. 20요청/분(Jina Reader) 한도 안에서 동작합니다.
