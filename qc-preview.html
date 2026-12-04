@@ -952,6 +952,7 @@ section{padding:84px 0;scroll-margin-top:84px}
 
   var IDLE = card.innerHTML;
   var busy = false;
+  var waitTimer = null;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -1013,7 +1014,7 @@ section{padding:84px 0;scroll-margin-top:84px}
       if (isHtml(ownText)) return { html: ownText, via: "same" };
     }
     try {
-      var r = await grab("https://r.jina.ai/" + url, { headers: { "x-return-format": "html" } }, 15000);
+      var r = await grab("https://r.jina.ai/" + url, { headers: { "x-return-format": "html" } }, 12000);
       if (r.res.ok && isHtml(r.text)) return { html: r.text, via: "reader" };
     } catch (e) { /* 다음 경로 */ }
     var proxies = [
@@ -1022,7 +1023,7 @@ section{padding:84px 0;scroll-margin-top:84px}
     ];
     for (var i = 0; i < proxies.length; i++) {
       try {
-        var p = await grab(proxies[i], {}, 9000);
+        var p = await grab(proxies[i], {}, 6000);
         if (p.res.ok && isHtml(p.text)) return { html: p.text, via: "proxy" };
       } catch (e2) { /* 다음 경로 */ }
     }
@@ -1036,7 +1037,7 @@ section{padding:84px 0;scroll-margin-top:84px}
       "&data.h1.selector=h1&data.h1.attr=text" +
       "&data.canon.selector=" + encodeURIComponent('link[rel="canonical"]') + "&data.canon.attr=href" +
       "&data.tel.selector=" + encodeURIComponent('a[href^="tel:"]') + "&data.tel.attr=href";
-    var r = await grab(q, { headers: { accept: "application/json" } }, 16000);
+    var r = await grab(q, { headers: { accept: "application/json" } }, 9000);
     var j = JSON.parse(r.text);
     if (j.status !== "success") throw new Error("meta-fail");
     var d = j.data || {};
@@ -1059,7 +1060,7 @@ section{padding:84px 0;scroll-margin-top:84px}
       } catch (e) { /* reader로 */ }
     }
     try {
-      var r = await grab("https://r.jina.ai/" + origin + "robots.txt", {}, 12000);
+      var r = await grab("https://r.jina.ai/" + origin + "robots.txt", {}, 9000);
       if (r.res.ok) {
         if (/Warning: Target URL returned error (4|5)\d\d/i.test(r.text)) return { state: "missing" };
         var i = r.text.indexOf("Markdown Content:");
@@ -1067,7 +1068,7 @@ section{padding:84px 0;scroll-margin-top:84px}
       }
     } catch (e2) { /* 다음 경로 */ }
     try {
-      var p = await grab("https://api.allorigins.win/raw?url=" + encodeURIComponent(origin + "robots.txt"), {}, 8000);
+      var p = await grab("https://api.allorigins.win/raw?url=" + encodeURIComponent(origin + "robots.txt"), {}, 6000);
       if (p.res.ok) {
         if (/^(<!doctype|<html)/i.test(p.text.trim().slice(0, 60))) return { state: "missing" };
         return { state: "ok", text: p.text };
@@ -1232,7 +1233,8 @@ section{padding:84px 0;scroll-margin-top:84px}
       '<li data-s="ai">robots.txt에서 AI 봇 정책 읽는 중…</li>' +
       '<li data-s="meta">제목 · 설명 · H1 · 대표주소 확인 중…</li>' +
       '<li data-s="cro">전화 · 예약 · 문의 동선 확인 중…</li>' +
-      '</ul>';
+      '</ul>' +
+      '<p class="qc-note" id="qc-wait" hidden>사이트 응답이 느립니다. 최대 20초까지 기다립니다.</p>';
   }
 
   function resultHTML(host, r, secs) {
@@ -1251,10 +1253,13 @@ section{padding:84px 0;scroll-margin-top:84px}
       '<p class="qc-again"><button type="button" id="qc-reset">다른 주소로 진단하기</button></p>';
   }
 
-  function blockedHTML(host) {
+  function blockedHTML(host, slow) {
+    var note = slow
+      ? '사이트 응답이 <b>20초 안에 오지 않았습니다.</b> 서버가 느리거나 해외 접속을 막는 경우입니다. 대신 사람이 직접 보고 <b>3분 만에 무료 요약본</b>을 보내 드립니다.'
+      : '<b>사이트 보안 설정으로 자동 수집이 제한됐습니다.</b><br>방화벽·보안 장비·로그인 벽이 있으면 3초 진단이 막힙니다. 대신 사람이 직접 보고 <b>3분 만에 무료 요약본</b>을 보내 드립니다.';
     return '<div class="report-top"><span class="tag">3초 무료 진단</span><span class="report-date">' + esc(host) + '</span></div>' +
-      '<div class="qc-head"><strong>' + esc(host) + '</strong><span>자동 수집이 막혀 있습니다</span></div>' +
-      '<p class="qc-note"><b>사이트 보안 설정으로 자동 수집이 제한됐습니다.</b><br>방화벽·보안 장비·로그인 벽이 있으면 3초 진단이 막힙니다. 대신 사람이 직접 보고 <b>3분 만에 무료 요약본</b>을 보내 드립니다.</p>' +
+      '<div class="qc-head"><strong>' + esc(host) + '</strong><span>자동 수집이 막혔습니다</span></div>' +
+      '<p class="qc-note">' + note + '</p>' +
       '<div class="qc-ctas">' +
       '<a class="btn btn-primary" href="' + KAKAO + '" target="_blank" rel="noopener">3분 만에 무료 요약본 받기</a>' +
       '<a class="btn btn-ghost" href="' + KMONG + '" target="_blank" rel="noopener">크몽에서 정밀 진단 보기</a>' +
@@ -1264,6 +1269,7 @@ section{padding:84px 0;scroll-margin-top:84px}
   }
 
   function paint(html) {
+    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
     card.innerHTML = html;
     var reset = document.getElementById("qc-reset");
     if (reset) reset.addEventListener("click", function () {
@@ -1307,6 +1313,10 @@ section{padding:84px 0;scroll-margin-top:84px}
     btn.disabled = true;
     btn.textContent = "확인 중…";
     card.innerHTML = loadingHTML(host);
+    waitTimer = setTimeout(function () {
+      var w = document.getElementById("qc-wait");
+      if (w) w.hidden = false;
+    }, 5000);
     var t0 = Date.now();
 
     var robotsP = readRobots(u.origin + "/");
@@ -1326,24 +1336,30 @@ section{padding:84px 0;scroll-margin-top:84px}
       }
     })();
 
-    var robots = await robotsP;
+    function after(ms, v) {
+      return new Promise(function (res) { setTimeout(function () { res(v); }, ms); });
+    }
+
+    var robots = await Promise.race([robotsP, after(9000, { state: "unknown" })]);
     if (robots.state !== "unknown") markStep("ai");
 
-    var page = await pageP;
+    var left = Math.max(4000, 20000 - (Date.now() - t0));
+    var page = await Promise.race([pageP, after(left, "slow")]);
     var secs = Math.max(0.4, (Date.now() - t0) / 1000).toFixed(1);
 
     busy = false;
     btn.disabled = false;
     btn.textContent = "3초 무료 진단";
 
-    if (!page) { paint(blockedHTML(host)); return; }
+    if (!page) { paint(blockedHTML(host, false)); return; }
+    if (page === "slow") { paint(blockedHTML(host, true)); return; }
 
     markStep("meta");
     markStep("cro");
 
     var f;
     try { f = page.fields || extract(page.html); }
-    catch (e) { paint(blockedHTML(host)); return; }
+    catch (e) { paint(blockedHTML(host, false)); return; }
 
     var isHttps = u.protocol === "https:" && !page.downgraded;
     var path = (u.pathname || "/") + (u.search || "");
