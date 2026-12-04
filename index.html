@@ -250,7 +250,56 @@ section{padding:84px 0;scroll-margin-top:84px}
 .footer-bot{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:#8090B2}
 .f-desc{margin-top:12px;max-width:30em;line-height:1.7}
 
+/* ---------- 3초 무료 진단 ---------- */
+.qc{margin-top:30px;max-width:35em;scroll-margin-top:84px}
+.qc-lead{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;color:#9FEBD0;letter-spacing:.02em}
+.qc-lead i{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 4px rgba(52,224,161,.15);flex:0 0 auto}
+.qc-form{display:flex;gap:8px;margin-top:11px;padding:6px;border:1px solid var(--line-strong);border-radius:16px;background:rgba(8,15,32,.72);transition:border-color .18s,box-shadow .18s}
+.qc-form:focus-within{border-color:rgba(52,224,161,.55);box-shadow:0 0 0 4px rgba(52,224,161,.09)}
+.qc-form input{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:15.5px;padding:11px 12px;outline:none}
+.qc-form input::placeholder{color:#71819F}
+.qc-form .btn{flex:0 0 auto;padding:12px 20px;border-radius:11px;font-size:14.5px;white-space:nowrap}
+.qc-form .btn[disabled]{opacity:.65;cursor:progress;transform:none;box-shadow:none}
+.qc-hint{display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin-top:10px;font-size:12px;color:var(--muted-2);line-height:1.6}
+.qc-hint button{font:inherit;font-size:12px;color:#A9E7D2;background:none;border:0;border-bottom:1px dotted rgba(52,224,161,.45);padding:0;cursor:pointer;line-height:1.6}
+.qc-hint button:hover{color:#fff;border-color:var(--emerald)}
+.qc-err{margin-top:9px;font-size:12.5px;color:#FFA48C}
+.qc-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:13.5px;color:var(--muted)}
+.qc-links a{border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.qc-links a:hover{color:#fff;border-color:var(--emerald)}
+.qc-links span{color:var(--muted-2)}
+
+/* result card (reuses .report shell) */
+.qc-head{margin-top:16px}
+.qc-head strong{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:break-all}
+.qc-head span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted-2)}
+.qc-verdict{margin-top:14px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.55;color:#D6E1F8}
+.qc-verdict b{color:#fff}
+.qc-verdict.bad{border-color:rgba(255,138,107,.34);background:rgba(255,138,107,.075)}
+.qc-verdict.ok{border-color:rgba(52,224,161,.32);background:rgba(52,224,161,.075)}
+.qc-ctas{display:grid;gap:8px;margin-top:15px}
+.qc-ctas .btn{width:100%;font-size:14.5px;padding:13px 18px;line-height:1.35;text-align:center}
+.qc-ctas .qc-kakao{border:1px solid rgba(245,185,66,.35);background:rgba(245,185,66,.08);color:#FFD79A}
+.qc-ctas .qc-kakao:hover{background:rgba(245,185,66,.14)}
+.qc-note{margin-top:13px;font-size:12.6px;line-height:1.7;color:#AEBBD8}
+.qc-note b{color:#fff}
+.qc-steps{margin-top:16px;display:grid;gap:11px;border-top:1px solid var(--line);padding-top:15px}
+.qc-steps li{display:flex;align-items:flex-start;gap:10px;font-size:12.8px;color:var(--muted-2);line-height:1.5}
+.qc-steps li::before{content:"";flex:0 0 auto;width:12px;height:12px;margin-top:2px;border-radius:50%;border:2px solid rgba(148,175,230,.28);border-top-color:var(--emerald);animation:qc-spin .85s linear infinite}
+.qc-steps li.done{color:#C7D3EC}
+.qc-steps li.done::before{animation:none;border-color:rgba(52,224,161,.5);background:radial-gradient(circle,var(--emerald) 0 3px,transparent 4px)}
+.qc-steps li.done.fail::before{border-color:rgba(255,138,107,.55);background:radial-gradient(circle,#FF8A6B 0 3px,transparent 4px)}
+@keyframes qc-spin{to{transform:rotate(360deg)}}
+.qc-again{margin-top:12px;font-size:12px;color:var(--muted-2)}
+.qc-again button{font:inherit;font-size:12px;color:#A9E7D2;background:none;border:0;border-bottom:1px dotted rgba(52,224,161,.45);padding:0;cursor:pointer}
+
 /* responsive */
+@media (max-width:720px){
+  .qc-form{flex-wrap:wrap;padding:8px}
+  .qc-form input{flex:1 1 100%;padding:8px 8px 10px}
+  .qc-form .btn{width:100%;margin-top:2px}
+  .qc-ctas .btn{font-size:14px}
+}
 @media (max-width:1024px){
   .hero-grid{grid-template-columns:1fr;gap:40px}
   .report{max-width:520px}
@@ -371,6 +420,14 @@ section{padding:84px 0;scroll-margin-top:84px}
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "무료 3초 진단은 무엇을 보나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "홈페이지 첫 페이지 1장과 robots.txt만 봅니다. AI 검색 봇(GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended)의 허용 여부, 제목·설명·H1·대표주소, 전화·예약·문의 동선과 HTTPS를 확인합니다. 사이트 전체 상태와는 다를 수 있고, 7개 영역 전수 진단은 유료 상품에서 30페이지까지 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "검색 순위를 올려 주나요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -449,6 +506,7 @@ section{padding:84px 0;scroll-margin-top:84px}
       <span>니니즈SEO<small>SEO · GEO · CRO</small></span>
     </a>
     <nav class="nav" aria-label="주 메뉴">
+      <a href="#check">무료 3초 진단</a>
       <a href="#areas">진단 7개 영역</a>
       <a href="#services">서비스·가격</a>
       <a href="#short">18초 영상</a>
@@ -472,12 +530,23 @@ section{padding:84px 0;scroll-margin-top:84px}
           홈페이지의 <strong>공개된 페이지만</strong>으로 크롤링·색인부터 구조화 데이터, AI 검색, 전환 문구까지 잽니다.
           순위를 올려 드리는 대행이 아니라, 지금 어디서 밀리는지를 <strong>문서로 확정</strong>하는 진단입니다.
         </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://kmong.com/@니니즈SEO" target="_blank" rel="noopener">
-            크몽에서 진단 보기
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M12 4H6M12 4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="mailto:social4841@gmail.com?subject=%5B%EB%8B%88%EB%8B%88%EC%A6%88SEO%5D%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이메일로 먼저 묻기</a>
+        <div class="qc" id="check">
+          <p class="qc-lead"><i></i>3초면 충분합니다 — 주소 하나만 넣어 보세요</p>
+          <form class="qc-form" id="qc-form" novalidate>
+            <label class="skip" for="qc-url">진단할 홈페이지 주소</label>
+            <input id="qc-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="myclinic.co.kr" aria-describedby="qc-hint">
+            <button class="btn btn-primary" type="submit" id="qc-go">3초 무료 진단</button>
+          </form>
+          <p class="qc-err" id="qc-err" role="alert" hidden></p>
+          <div class="qc-hint" id="qc-hint">
+            <span>회원가입·결제 없음 · 공개된 첫 페이지만</span>
+            <span>예시 <button type="button" data-sample="https://www.seoul.go.kr/">seoul.go.kr</button> · <button type="button" data-sample="https://cheuah.github.io/ninizseo/">이 페이지</button></span>
+          </div>
+        </div>
+        <div class="qc-links">
+          <a href="https://kmong.com/@니니즈SEO" target="_blank" rel="noopener">7개 영역 정밀 진단 (크몽) →</a>
+          <a href="mailto:social4841@gmail.com?subject=%5B%EB%8B%88%EB%8B%88%EC%A6%88SEO%5D%20%EC%A7%84%EB%8B%A8%20%EB%AC%B8%EC%9D%98">이메일로 묻기</a>
+          <span>진단은 공개 페이지만 읽습니다</span>
         </div>
         <ul class="hero-notes">
           <li>공개 페이지만 봅니다</li>
@@ -486,7 +555,7 @@ section{padding:84px 0;scroll-margin-top:84px}
         </ul>
       </div>
 
-      <aside class="report" aria-label="익명 샘플 진단 리포트 미리보기">
+      <aside class="report" id="qc-card" aria-live="polite" aria-label="3초 무료 진단 결과">
         <div class="report-top">
           <span class="tag">SAMPLE REPORT · 익명</span>
           <span class="report-date">2026. 12. 03.</span>
@@ -505,7 +574,7 @@ section{padding:84px 0;scroll-margin-top:84px}
           <li class="warn"><span>예약 버튼이 첫 화면에 <b>없음</b></span></li>
           <li class="good"><span>사이트맵 26개, 색인은 정상</span></li>
         </ul>
-        <p class="report-foot">관측 · 추정 · 시사점 3층 표기 / 공개 페이지만</p>
+        <p class="report-foot">주소를 넣으면 이 카드에 3초 진단 결과가 나옵니다</p>
       </aside>
     </div>
   </section>
@@ -745,6 +814,10 @@ section{padding:84px 0;scroll-margin-top:84px}
 
       <div class="faq">
         <details open>
+          <summary>무료 3초 진단은 무엇을 보나요?</summary>
+          <div class="a">홈페이지 첫 페이지 1장과 <strong>robots.txt</strong>만 봅니다. AI 검색 봇(GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended)의 허용 여부, 제목·설명·H1·대표주소, 전화·예약·문의 동선과 HTTPS입니다. 사이트 전체 상태와는 다를 수 있고, 7개 영역 전수 진단은 유료 상품에서 30페이지까지 봅니다.</div>
+        </details>
+        <details>
           <summary>검색 순위를 올려 주나요?</summary>
           <div class="a">순위를 약속드리지 않습니다. 검색 순위는 검색엔진이 정하고, 경쟁사 콘텐츠와 외부 평판이 함께 작용합니다. 이 서비스가 드리는 것은 <strong>지금 어디서 밀리는지</strong>와 <strong>이번 주에 무엇을 먼저 고칠지</strong>입니다.</div>
         </details>
@@ -852,5 +925,476 @@ section{padding:84px 0;scroll-margin-top:84px}
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var KMONG = "https://kmong.com/@니니즈SEO";
+  var KAKAO = "https://pf.kakao.com/_txlxkeX";
+  var BOTS = [
+    { n: "GPTBot", s: "GPTBot" },
+    { n: "OAI-SearchBot", s: "ChatGPT 검색" },
+    { n: "ClaudeBot", s: "ClaudeBot" },
+    { n: "PerplexityBot", s: "Perplexity" },
+    { n: "Google-Extended", s: "Gemini" }
+  ];
+  var CTA_TEXT = /상담|문의|예약|구매|결제|신청|가입|견적|전화|카톡|카카오|채팅|톡하기|북킹|booking/i;
+  var CTA_HREF = /(kakao|naver\.me|contact|reserve|reservation|booking|inquir|consult|estimate|appointment|talk)/i;
+  var CACHE_KEY = "ninizseo:qc:v1:";
+
+  var form = document.getElementById("qc-form");
+  var input = document.getElementById("qc-url");
+  var btn = document.getElementById("qc-go");
+  var card = document.getElementById("qc-card");
+  var errEl = document.getElementById("qc-err");
+  if (!form || !input || !btn || !card) return;
+
+  var IDLE = card.innerHTML;
+  var busy = false;
+  var waitTimer = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function stamp() {
+    var d = new Date();
+    return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+  function showErr(msg) {
+    if (!msg) { errEl.hidden = true; errEl.textContent = ""; return; }
+    errEl.hidden = false;
+    errEl.textContent = msg;
+  }
+
+  function normalize(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return { error: "주소를 넣어 주세요. 예: myclinic.co.kr" };
+    s = s.split(/\s+/)[0];
+    if (s.indexOf(".") < 0) return { error: "도메인을 확인해 주세요. 예: myclinic.co.kr" };
+    if (!/^https?:\/\//i.test(s)) s = "https://" + s;
+    var u;
+    try { u = new URL(s); } catch (e) { return { error: "주소 형식이 올바르지 않습니다. 예: myclinic.co.kr" }; }
+    var h = u.hostname.toLowerCase();
+    if (h.indexOf(".") < 0) return { error: "도메인을 확인해 주세요. 예: myclinic.co.kr" };
+    if (/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|0\.0\.0\.0|\[::1\])/.test(h)) {
+      return { error: "내부·사설 주소는 진단할 수 없습니다." };
+    }
+    u.hash = "";
+    return { url: u };
+  }
+
+  /* ---------- 네트워크 ---------- */
+  function grab(url, opt, ms) {
+    var ctl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms) : null;
+    var o = opt || {};
+    o.mode = "cors";
+    if (ctl) o.signal = ctl.signal;
+    return fetch(url, o).then(function (res) {
+      return res.text().then(function (t) { return { res: res, text: t }; });
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      return r;
+    }, function (e) {
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+
+  function isHtml(t) { return /<(html|head|body|!doctype)/i.test(t); }
+
+  async function readPage(url) {
+    if (location.origin && url.indexOf(location.origin + "/") === 0) {
+      var own = await fetch(url, { cache: "no-store" });
+      var ownText = await own.text();
+      if (isHtml(ownText)) return { html: ownText, via: "same" };
+    }
+    try {
+      var r = await grab("https://r.jina.ai/" + url, { headers: { "x-return-format": "html" } }, 12000);
+      if (r.res.ok && isHtml(r.text)) return { html: r.text, via: "reader" };
+      if (!r.res.ok && /could ?not be resolved|does not exist|no such host/i.test(r.text)) {
+        var dnsErr = new Error("dns");
+        dnsErr.code = "dns";
+        throw dnsErr;
+      }
+    } catch (e) {
+      if (e && e.code === "dns") throw e;
+    }
+    var proxies = [
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
+      "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url)
+    ];
+    for (var i = 0; i < proxies.length; i++) {
+      try {
+        var p = await grab(proxies[i], {}, 6000);
+        if (p.res.ok && isHtml(p.text)) return { html: p.text, via: "proxy" };
+      } catch (e2) { /* 다음 경로 */ }
+    }
+    return await readMeta(url);
+  }
+
+  async function readMeta(url) {
+    var q = "https://api.microlink.io/?url=" + encodeURIComponent(url) + "&meta=false" +
+      "&data.title.selector=title&data.title.attr=text" +
+      "&data.desc.selector=" + encodeURIComponent('meta[name="description"]') + "&data.desc.attr=content" +
+      "&data.h1.selector=h1&data.h1.attr=text" +
+      "&data.canon.selector=" + encodeURIComponent('link[rel="canonical"]') + "&data.canon.attr=href" +
+      "&data.tel.selector=" + encodeURIComponent('a[href^="tel:"]') + "&data.tel.attr=href";
+    var r = await grab(q, { headers: { accept: "application/json" } }, 9000);
+    var j = JSON.parse(r.text);
+    if (j.status !== "success") throw new Error("meta-fail");
+    var d = j.data || {};
+    return {
+      via: "meta",
+      fields: {
+        title: d.title || "", desc: d.desc || "", h1: d.h1 ? 1 : 0,
+        canonical: d.canon || "", noindex: false,
+        tel: d.tel ? 1 : 0, kakao: 0, cta: 0, partial: true
+      }
+    };
+  }
+
+  async function readRobots(origin) {
+    if (location.origin && origin.indexOf(location.origin + "/") === 0) {
+      try {
+        var own = await fetch(origin + "robots.txt", { cache: "no-store" });
+        if (own.ok) return { state: "ok", text: await own.text() };
+        return { state: "missing" };
+      } catch (e) { /* reader로 */ }
+    }
+    try {
+      var r = await grab("https://r.jina.ai/" + origin + "robots.txt", {}, 9000);
+      if (r.res.ok) {
+        if (/Warning: Target URL returned error (4|5)\d\d/i.test(r.text)) return { state: "missing" };
+        var i = r.text.indexOf("Markdown Content:");
+        return { state: "ok", text: i >= 0 ? r.text.slice(i + 17) : r.text };
+      }
+    } catch (e2) { /* 다음 경로 */ }
+    try {
+      var p = await grab("https://api.allorigins.win/raw?url=" + encodeURIComponent(origin + "robots.txt"), {}, 6000);
+      if (p.res.ok) {
+        if (/^(<!doctype|<html)/i.test(p.text.trim().slice(0, 60))) return { state: "missing" };
+        return { state: "ok", text: p.text };
+      }
+    } catch (e3) { /* 없음 */ }
+    return { state: "unknown" };
+  }
+
+  /* ---------- robots.txt 해석 ---------- */
+  function parseRobots(text) {
+    var lines = String(text || "").split(/\r?\n/), groups = [], cur = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i].replace(/#.*$/, "").trim();
+      if (!line) continue;
+      var m = line.match(/^([A-Za-z-]+)\s*:\s*(.*)$/);
+      if (!m) continue;
+      var k = m[1].toLowerCase(), v = m[2].trim();
+      if (k === "user-agent") {
+        if (cur && cur.rules.length) cur = null;
+        if (!cur) { cur = { agents: [], rules: [] }; groups.push(cur); }
+        cur.agents.push(v.toLowerCase());
+      } else if ((k === "allow" || k === "disallow") && cur) {
+        cur.rules.push({ type: k, path: v });
+      }
+    }
+    return groups;
+  }
+
+  function ruleMatch(rule, path) {
+    if (!rule) return false;
+    var anchored = rule.charAt(rule.length - 1) === "$";
+    var body = anchored ? rule.slice(0, -1) : rule;
+    var rx = "^" + body.split("*").map(function (s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }).join(".*") + (anchored ? "$" : "");
+    return new RegExp(rx).test(path);
+  }
+
+  function botAllowed(groups, bot, path) {
+    var name = bot.toLowerCase(), g = null, i, j;
+    for (i = 0; i < groups.length && !g; i++) {
+      for (j = 0; j < groups[i].agents.length; j++) {
+        var a = groups[i].agents[j];
+        if (a !== "*" && (a === name || name.indexOf(a) === 0)) { g = groups[i]; break; }
+      }
+    }
+    if (!g) {
+      for (i = 0; i < groups.length; i++) {
+        if (groups[i].agents.indexOf("*") >= 0) { g = groups[i]; break; }
+      }
+    }
+    if (!g) return true;
+    var best = null;
+    for (i = 0; i < g.rules.length; i++) {
+      var r = g.rules[i];
+      if (!r.path) continue;
+      if (ruleMatch(r.path, path)) {
+        if (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.type === "allow")) best = r;
+      }
+    }
+    return !best || best.type === "allow";
+  }
+
+  /* ---------- HTML 해석 ---------- */
+  function extract(html) {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var f = { title: "", desc: "", h1: 0, canonical: "", noindex: false, tel: 0, kakao: 0, cta: 0, partial: false };
+    f.title = (doc.title || "").replace(/\s+/g, " ").trim();
+    var metas = doc.getElementsByTagName("meta"), i, m, nm;
+    for (i = 0; i < metas.length; i++) {
+      m = metas[i];
+      nm = (m.getAttribute("name") || "").toLowerCase();
+      if (nm === "description" && !f.desc) f.desc = (m.getAttribute("content") || "").trim();
+      if ((nm === "robots" || nm === "googlebot") && /noindex/i.test(m.getAttribute("content") || "")) f.noindex = true;
+    }
+    f.h1 = doc.getElementsByTagName("h1").length;
+    var links = doc.getElementsByTagName("link");
+    for (i = 0; i < links.length; i++) {
+      if ((links[i].getAttribute("rel") || "").toLowerCase().indexOf("canonical") >= 0) {
+        f.canonical = links[i].getAttribute("href") || "-";
+        break;
+      }
+    }
+    var as = doc.getElementsByTagName("a");
+    for (i = 0; i < as.length; i++) {
+      var href = (as[i].getAttribute("href") || "").trim();
+      if (/^tel:/i.test(href)) { f.tel++; continue; }
+      if (/(pf\.kakao\.com|open\.kakao\.com|kakao\.com\/_)/i.test(href)) f.kakao++;
+      if (CTA_HREF.test(href) || CTA_TEXT.test((as[i].textContent || "").slice(0, 24))) f.cta++;
+    }
+    return f;
+  }
+
+  function shortBots(list) {
+    var map = {};
+    BOTS.forEach(function (b) { map[b.n] = b.s; });
+    return list.map(function (n) { return map[n] || n; });
+  }
+
+  function judge(f, robots, isHttps, path) {
+    var out = { issues: 0, blockedAI: 0 };
+
+    if (robots.state === "ok") {
+      var groups = parseRobots(robots.text), blocked = [];
+      BOTS.forEach(function (b) { if (!botAllowed(groups, b.n, path)) blocked.push(b.n); });
+      out.blockedAI = blocked.length;
+      if (!blocked.length) out.l1 = { tone: "good", label: "AI 봇", text: "5개 모두 허용 — GPT·Claude·Perplexity가 읽을 수 있습니다" };
+      else if (blocked.length === BOTS.length) out.l1 = { tone: "warn", label: "AI 봇", text: "5개 모두 차단 — AI 답변에 인용되지 않습니다" };
+      else out.l1 = { tone: "warn", label: "AI 봇", text: blocked.length + "개 차단 — " + shortBots(blocked).join("·") };
+      out.issues += blocked.length >= 3 ? 2 : (blocked.length ? 1 : 0);
+    } else if (robots.state === "missing") {
+      out.l1 = { tone: "good", label: "AI 봇", text: "robots.txt 없음 — 5개 모두 허용" };
+    } else {
+      out.l1 = { tone: "", label: "AI 봇", text: "robots.txt 응답 없음 — 직접 확인이 필요합니다" };
+    }
+
+    var tl = (f.title || "").length, dl = (f.desc || "").length, mi = [];
+    if (!tl) mi.push("제목 없음");
+    else if (tl > 62) mi.push("제목 " + tl + "자(잘림)");
+    else if (tl < 10) mi.push("제목 " + tl + "자(짧음)");
+    if (!dl) mi.push("설명 없음");
+    else if (dl > 160) mi.push("설명 " + dl + "자(잘림)");
+    else if (dl < 45) mi.push("설명 " + dl + "자(짧음)");
+    if (!f.h1) mi.push("H1 없음");
+    else if (f.h1 > 1) mi.push("H1 " + f.h1 + "개");
+    if (!f.canonical) mi.push("대표주소 없음");
+    if (f.noindex) mi.push("noindex — 검색 제외");
+    if (mi.length) {
+      out.l2 = { tone: "warn", label: "검색 기본기", text: mi.join(" · ") };
+      out.issues += Math.min(mi.length, 3);
+    } else {
+      out.l2 = { tone: "good", label: "검색 기본기", text: "제목 " + tl + "자 · 설명 " + dl + "자 · H1 · 대표주소 정상" };
+    }
+
+    if (f.partial) {
+      out.l3 = { tone: "", label: "전환 신호", text: "이 경로에서는 확인하지 못했습니다 — 정밀 진단에서 봅니다" };
+    } else {
+      var ci = [];
+      if (!f.tel) ci.push("전화 링크 없음");
+      if (!f.kakao && !f.cta) ci.push("예약·문의 동선 없음");
+      if (!isHttps) ci.push("HTTP 접속");
+      if (ci.length) {
+        out.l3 = { tone: "warn", label: "전환 신호", text: ci.join(" · ") };
+        out.issues += ci.length;
+      } else {
+        out.l3 = { tone: "good", label: "전환 신호", text: "전화 링크 · 예약/문의 동선 · HTTPS 정상" };
+      }
+    }
+
+    if (out.blockedAI >= 3) { out.verdict = "AI 검색 답변에서 <b>인용되기 어려운 상태</b>입니다"; out.vt = "bad"; }
+    else if (out.issues >= 3) { out.verdict = "검색 기본기에서 <b>밀리고 있는 상태</b>입니다"; out.vt = "bad"; }
+    else if (out.issues >= 1) { out.verdict = "<b>" + out.issues + "군데</b>만 고치면 훨씬 나아집니다"; out.vt = "bad"; }
+    else { out.verdict = "기본기는 <b>갖춰져 있습니다</b>. 다음은 7개 영역 정밀 진단입니다"; out.vt = "ok"; }
+    return out;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function loadingHTML(host) {
+    return '<div class="report-top"><span class="tag">3초 무료 진단</span><span class="report-date">' + esc(host) + '</span></div>' +
+      '<div class="qc-head"><strong>' + esc(host) + '</strong><span>공개된 첫 페이지 · robots.txt를 읽는 중</span></div>' +
+      '<ul class="qc-steps">' +
+      '<li data-s="ai">robots.txt에서 AI 봇 정책 읽는 중…</li>' +
+      '<li data-s="meta">제목 · 설명 · H1 · 대표주소 확인 중…</li>' +
+      '<li data-s="cro">전화 · 예약 · 문의 동선 확인 중…</li>' +
+      '</ul>' +
+      '<p class="qc-note" id="qc-wait" hidden>사이트 응답이 느립니다. 최대 20초까지 기다립니다.</p>';
+  }
+
+  function resultHTML(host, r, meta) {
+    var li = function (x) {
+      return '<li class="' + (x.tone || "") + '"><span><b>' + esc(x.label) + '</b> ' + esc(x.text) + '</span></li>';
+    };
+    return '<div class="report-top"><span class="tag">3초 무료 진단</span><span class="report-date">' + stamp() + '</span></div>' +
+      '<div class="qc-head"><strong>' + esc(host) + '</strong><span>공개 첫 페이지 1장 · robots.txt · ' + esc(meta) + '</span></div>' +
+      '<p class="qc-verdict ' + r.vt + '">' + r.verdict + '</p>' +
+      '<ul class="findings">' + li(r.l1) + li(r.l2) + li(r.l3) + '</ul>' +
+      '<div class="qc-ctas">' +
+      '<a class="btn btn-primary" href="' + KMONG + '" target="_blank" rel="noopener">이 3가지를 포함한 7개 영역 정밀 진단 받기</a>' +
+      '<a class="btn qc-kakao" href="' + KAKAO + '" target="_blank" rel="noopener">3분 만에 무료 요약본 받기 (카톡)</a>' +
+      '</div>' +
+      '<p class="report-foot">1장만 본 결과입니다 · 순위·노출·인용 확약 없음</p>' +
+      '<p class="qc-again"><button type="button" id="qc-reset">다른 주소로 진단하기</button></p>';
+  }
+
+  function blockedHTML(host, slow) {
+    var note = slow
+      ? '사이트 응답이 <b>20초 안에 오지 않았습니다.</b> 서버가 느리거나 해외 접속을 막는 경우입니다. 대신 사람이 직접 보고 <b>3분 만에 무료 요약본</b>을 보내 드립니다.'
+      : '<b>사이트 보안 설정으로 자동 수집이 제한됐습니다.</b><br>방화벽·보안 장비·로그인 벽이 있으면 3초 진단이 막힙니다. 대신 사람이 직접 보고 <b>3분 만에 무료 요약본</b>을 보내 드립니다.';
+    return '<div class="report-top"><span class="tag">3초 무료 진단</span><span class="report-date">' + esc(host) + '</span></div>' +
+      '<div class="qc-head"><strong>' + esc(host) + '</strong><span>자동 수집이 막혔습니다</span></div>' +
+      '<p class="qc-note">' + note + '</p>' +
+      '<div class="qc-ctas">' +
+      '<a class="btn btn-primary" href="' + KAKAO + '" target="_blank" rel="noopener">3분 만에 무료 요약본 받기</a>' +
+      '<a class="btn btn-ghost" href="' + KMONG + '" target="_blank" rel="noopener">크몽에서 정밀 진단 보기</a>' +
+      '</div>' +
+      '<p class="report-foot">주소만 남겨 주시면 확인 가능한 범위부터 답해 드립니다</p>' +
+      '<p class="qc-again"><button type="button" id="qc-reset">다른 주소로 진단하기</button></p>';
+  }
+
+  function paint(html) {
+    if (waitTimer) { clearTimeout(waitTimer); waitTimer = null; }
+    card.innerHTML = html;
+    var reset = document.getElementById("qc-reset");
+    if (reset) reset.addEventListener("click", function () {
+      card.innerHTML = IDLE;
+      input.value = "";
+      showErr("");
+      input.focus();
+    });
+    if (window.matchMedia && window.matchMedia("(max-width:1024px)").matches) {
+      try { card.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
+    }
+  }
+
+  function markStep(key) {
+    var el = card.querySelector('.qc-steps li[data-s="' + key + '"]');
+    if (el) el.className = "done";
+  }
+
+  function cacheGet(url) {
+    try {
+      var r = JSON.parse(localStorage.getItem(CACHE_KEY + url) || "null");
+      if (r && r.t && Date.now() - r.t < 18e5) return r.v;
+    } catch (e) { /* 무시 */ }
+    return null;
+  }
+  function cacheSet(url, v) {
+    try { localStorage.setItem(CACHE_KEY + url, JSON.stringify({ t: Date.now(), v: v })); } catch (e) { /* 무시 */ }
+  }
+
+  async function run(raw) {
+    if (busy) return;
+    var n = normalize(raw);
+    if (n.error) { showErr(n.error); return; }
+    showErr("");
+
+    var u = n.url, host = u.hostname.replace(/^www\./, "");
+    var cached = cacheGet(u.href);
+    if (cached) { paint(resultHTML(host, cached, "방금 확인한 결과")); return; }
+
+    busy = true;
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    card.innerHTML = loadingHTML(host);
+    waitTimer = setTimeout(function () {
+      var w = document.getElementById("qc-wait");
+      if (w) w.hidden = false;
+    }, 5000);
+    var t0 = Date.now();
+
+    var robotsP = readRobots(u.origin + "/");
+    var pageP = (async function () {
+      try { return await readPage(u.href); }
+      catch (e1) {
+        if (e1 && e1.code === "dns") return "dns";
+        if (u.protocol === "https:") {
+          try {
+            var alt = new URL(u.href);
+            alt.protocol = "http:";
+            var r = await readPage(alt.href);
+            r.downgraded = true;
+            return r;
+          } catch (e2) { /* 계속 */ }
+        }
+        return null;
+      }
+    })();
+
+    function after(ms, v) {
+      return new Promise(function (res) { setTimeout(function () { res(v); }, ms); });
+    }
+
+    var robots = await Promise.race([robotsP, after(9000, { state: "unknown" })]);
+    if (robots.state !== "unknown") markStep("ai");
+
+    var left = Math.max(4000, 20000 - (Date.now() - t0));
+    var page = await Promise.race([pageP, after(left, "slow")]);
+    var secs = Math.max(0.4, (Date.now() - t0) / 1000).toFixed(1);
+
+    busy = false;
+    btn.disabled = false;
+    btn.textContent = "3초 무료 진단";
+
+    if (!page) { paint(blockedHTML(host, false)); return; }
+    if (page === "slow") { paint(blockedHTML(host, true)); return; }
+    if (page === "dns") {
+      card.innerHTML = IDLE;
+      showErr("그런 주소를 찾을 수 없습니다. 도메인을 확인해 주세요.");
+      input.focus();
+      return;
+    }
+
+    markStep("meta");
+    markStep("cro");
+
+    var f;
+    try { f = page.fields || extract(page.html); }
+    catch (e) { paint(blockedHTML(host, false)); return; }
+
+    var isHttps = u.protocol === "https:" && !page.downgraded;
+    var path = (u.pathname || "/") + (u.search || "");
+    var result = judge(f, robots, isHttps, path || "/");
+    cacheSet(u.href, result);
+    paint(resultHTML(host, result, secs + "초"));
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    run(input.value);
+  });
+
+  var samples = document.querySelectorAll("[data-sample]");
+  for (var i = 0; i < samples.length; i++) {
+    samples[i].addEventListener("click", function () {
+      input.value = this.getAttribute("data-sample");
+      run(input.value);
+    });
+  }
+})();
+</script>
 </body>
 </html>
